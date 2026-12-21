@@ -1,39 +1,39 @@
-import { Calendar, FileText, CheckCircle, Users } from 'lucide-react';
+import { Calendar, FileText, CheckCircle, Users, Megaphone } from 'lucide-react';
 
 export default function ImportantDates() {
   const dates = [
     {
-      icon: <FileText className="w-6 h-6" />,
-      title: "Submission Open",
-      date: "1st January 2026",
+      icon: <Megaphone className="w-6 h-6" />,
+      title: "Call for Papers Announcement",
+      date: "14th December, 2026",
       status: "upcoming",
       color: "from-green-600 to-green-700"
     },
     {
       icon: <FileText className="w-6 h-6" />,
-      title: "Last Date of Submission",
-      date: "15th February 2026",
+      title: "Paper Submission",
+      date: "February, 2027",
       status: "upcoming",
       color: "from-green-600 to-green-700"
     },
     {
       icon: <CheckCircle className="w-6 h-6" />,
-      title: "Acceptance",
-      date: "05th March 2026",
+      title: "Notification of Acceptance",
+      date: "March, 2027",
       status: "upcoming",
       color: "from-emerald-600 to-emerald-700"
     },
     {
       icon: <Users className="w-6 h-6" />,
-      title: "Camera Ready Paper Submission",
-      date: "10th March 2026",
+      title: "Final Camera Ready Paper",
+      date: "Early April, 2027",
       status: "upcoming",
       color: "from-emerald-600 to-emerald-700"
     },
     {
       icon: <Calendar className="w-6 h-6" />,
       title: "Date of Conference",
-      date: "4th & 5th April 2026",
+      date: "3rd & 4th April 2027",
       status: "highlighted",
       color: "from-orange-600 to-red-600"
     }
@@ -53,36 +53,46 @@ export default function ImportantDates() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 overflow-x-auto pb-4">
-          <div className="flex gap-6 min-w-max">
-            {dates.map((item, index) => (
+        <div className="flex gap-6 min-w-max">
+          {dates.map((item, index) => (
+            <div
+              key={index}
+              className={`bg-white rounded-lg shadow-md overflow-hidden transform transition-all hover:scale-105 hover:shadow-lg w-56 flex flex-col ${
+                item.status === 'highlighted'
+                  ? 'ring-2 ring-orange-500 ring-opacity-50'
+                  : ''
+              }`}
+            >
+              {/* Header */}
               <div
-                key={index}
-                className={`bg-white rounded-lg shadow-md overflow-hidden transform transition-all hover:scale-105 hover:shadow-lg w-56 ${
-                  item.status === 'highlighted' ? 'ring-2 ring-orange-500 ring-opacity-50' : ''
-                }`}
+                className={`bg-gradient-to-r ${item.color} p-4 text-white h-24 flex flex-col justify-center`}
               >
-                <div className={`bg-gradient-to-r ${item.color} p-4 text-white`}>
-                  <div className="flex justify-center mb-3">
-                    {item.icon}
-                  </div>
-                  <h3 className="text-center font-semibold text-base mb-1">
-                    {item.title}
-                  </h3>
+                <div className="flex justify-center mb-3">
+                  {item.icon}
                 </div>
-                <div className="p-4 text-center">
-                  <p className="text-lg font-bold text-gray-900">{item.date}</p>
-                  {item.status === 'highlighted' && (
-                    <span className="inline-block mt-2 px-2 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full">
-                      Main Event
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
 
-         
+                <h3 className="text-center font-semibold text-base">
+                  {item.title}
+                </h3>
+              </div>
+
+              {/* Body */}
+              <div className="p-4 text-center h-24 flex flex-col items-center justify-center">
+                <p className="text-lg font-bold text-gray-900">
+                  {item.date}
+                </p>
+
+                {item.status === 'highlighted' && (
+                  <span className="inline-block mt-2 px-2 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full">
+                    Main Event
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       </div>
     </section>
   );
